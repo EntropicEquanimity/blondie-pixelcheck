@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blondie-pixelcheck"
+version = "0.1.0"
+description = "MCP server and command that lets AI agents inspect pixel art and see what looks wrong."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "EntropicEquanimity" }]
+keywords = ["mcp", "pixel-art", "sprites", "gamedev", "ai-agents", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "mcp>=2",
+    "numpy",
+    "pillow",
+]
+
+[project.urls]
+Homepage = "https://github.com/EntropicEquanimity/blondie-pixelcheck"
+Issues = "https://github.com/EntropicEquanimity/blondie-pixelcheck/issues"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+blondie-pixelcheck = "blondie_pixelcheck.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blondie_pixelcheck"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/blondie_pixelcheck", "skills", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["error"]
