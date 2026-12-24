@@ -27,8 +27,6 @@ FAIL is wrong in any style. WARN is likely wrong or a matter of style. `ok` was 
 
 ## Setup
 
-Not published yet: the `uvx` commands below work after the first release.
-
 You need [uv](https://docs.astral.sh/uv/).
 
 ```powershell
@@ -57,7 +55,7 @@ blondie-pixelcheck mcp
 
 Exit code 0 means no FAIL, 1 at least one FAIL, 2 it could not run. Pictures go to `--out`, or to a new temporary folder. `--out` must be outside the folder the images are in, and nothing already there is overwritten.
 
-A [skill](skills/check-pixel-art/SKILL.md) tells an agent when to use it and what to do with the results.
+A [skill](https://github.com/EntropicEquanimity/blondie-pixelcheck/blob/main/skills/check-pixel-art/SKILL.md) tells an agent when to use it and what to do with the results.
 
 ## Limits
 
